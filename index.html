@@ -1,312 +1,357 @@
 <!DOCTYPE html>
-  <html lang="es">
+<html lang="es">
   <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SCM Video Panel</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCM Video Panel</title>
   <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e0e0ff;min-height:100vh;padding:20px}
-h1{text-align:center;color:#a78bfa;font-size:1.8rem;margin-bottom:6px}
-.subtitle{text-align:center;color:#6b7280;font-size:.9rem;margin-bottom:24px}
-  .panel{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.card{background:#1a1a2e;border:1px solid #2d2d4e;border-radius:12px;padding:20px}
-.card h2{color:#c4b5fd;font-size:1rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
-  label{display:block;color:#9ca3af;font-size:.82rem;margin-bottom:5px;margin-top:10px}
-input,select,textarea{width:100%;background:#0f0f1a;border:1px solid #2d2d4e;border-radius:8px;color:#e0e0ff;padding:10px 12px;font-size:.9rem;outline:none;transition:border-color .2s}
-input:focus,select:focus,textarea:focus{border-color:#7c3aed}
-  textarea{resize:vertical;min-height:120px;font-family:inherit}
-select option{background:#1a1a2e}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;border:none;cursor:pointer;font-size:.9rem;font-weight:600;transition:all .2s}
-.btn-primary{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff}
-.btn-primary:hover{background:linear-gradient(135deg,#6d28d9,#4338ca);transform:translateY(-1px)}
-.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn-secondary{background:#1e1b4b;color:#a78bfa;border:1px solid #3730a3}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.status-box{border-radius:10px;padding:14px;margin-top:16px;display:none}
-  .status-box.show{display:block}
-.status-info{background:#1e3a5f;border:1px solid #1d4ed8;color:#93c5fd}
-.status-success{background:#14532d;border:1px solid #15803d;color:#86efac}
-.status-error{background:#450a0a;border:1px solid #7f1d1d;color:#fca5a5}
-.status-warning{background:#422006;border:1px solid #92400e;color:#fcd34d}
-.progress-bar{height:6px;background:#1e1b4b;border-radius:3px;margin-top:12px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:3px;transition:width .5s;width:0%}
-.log{background:#0a0a14;border:1px solid #1e1b4b;border-radius:8px;padding:12px;font-family:monospace;font-size:.8rem;color:#a78bfa;max-height:200px;overflow-y:auto;margin-top:12px;display:none}
-.log.show{display:block}
-.log-line{margin-bottom:3px}
-  .log-line.ok{color:#86efac}
-.log-line.err{color:#fca5a5}
-.log-line.info{color:#93c5fd}
-.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:600}
-.badge-f{background:#4a1d4a;color:#e879f9}
-.badge-m{background:#1e3a5f;color:#60a5fa}
-.grid-avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;max-height:280px;overflow-y:auto;margin-top:8px}
-.avatar-card{background:#0f0f1a;border:2px solid #2d2d4e;border-radius:8px;padding:10px;cursor:pointer;transition:all .2s}
-.avatar-card:hover{border-color:#7c3aed}
-  .avatar-card.selected{border-color:#7c3aed;background:#1e1b4b}
-.avatar-name{font-size:.85rem;font-weight:600;color:#e0e0ff}
-.voice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-height:220px;overflow-y:auto;margin-top:8px}
-.voice-card{background:#0f0f1a;border:2px solid #2d2d4e;border-radius:8px;padding:8px 10px;cursor:pointer;transition:all .2s}
-.voice-card:hover{border-color:#06b6d4}
-  .voice-card.selected{border-color:#06b6d4;background:#0e2a33}
-.voice-name{font-size:.82rem;color:#e0e0ff}
-.schedule-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.filter-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.filter-btn{padding:5px 14px;border-radius:6px;border:1px solid #2d2d4e;background:#0f0f1a;color:#9ca3af;cursor:pointer;font-size:.8rem;transition:all .2s}
-.filter-btn.active{background:#1e1b4b;border-color:#7c3aed;color:#c4b5fd}
-.result-video{width:100%;max-width:280px;border-radius:10px;border:2px solid #7c3aed;display:block;margin:12px auto 0}
-.topic-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.topic-chip{padding:4px 12px;border-radius:20px;background:#1e1b4b;border:1px solid #3730a3;color:#a78bfa;cursor:pointer;font-size:.78rem;transition:all .2s}
-.topic-chip:hover{background:#3730a3;color:#fff}
-</style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e0e0ff;min-height:100vh;padding:20px}
+    h1{text-align:center;color:#a78bfa;font-size:1.8rem;margin-bottom:6px}
+    .subtitle{text-align:center;color:#6b7280;font-size:.9rem;margin-bottom:24px}
+    .panel{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+    .card{background:#1a1a2e;border:1px solid #2d2d4e;border-radius:12px;padding:20px}
+    .card h2{color:#c4b5fd;font-size:1rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+    label{display:block;color:#9ca3af;font-size:.82rem;margin-bottom:5px;margin-top:10px}
+    input,select,textarea{width:100%;background:#0f0f1a;border:1px solid #2d2d4e;border-radius:8px;color:#e0e0ff;padding:10px 12px;font-size:.9rem;outline:none;transition:border-color .2s}
+    input:focus,select:focus,textarea:focus{border-color:#7c3aed}
+    textarea{resize:vertical;min-height:120px;font-family:inherit}
+    select option{background:#1a1a2e}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;border:none;cursor:pointer;font-size:.9rem;font-weight:600;transition:all .2s}
+    .btn-primary{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff}
+    .btn-primary:hover{background:linear-gradient(135deg,#6d28d9,#4338ca);transform:translateY(-1px)}
+    .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .btn-secondary{background:#1e1b4b;color:#a78bfa;border:1px solid #3730a3}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .status-box{border-radius:10px;padding:14px;margin-top:16px;display:none}
+    .status-box.show{display:block}
+    .status-info{background:#1e3a5f;border:1px solid #1d4ed8;color:#93c5fd}
+    .status-success{background:#14532d;border:1px solid #15803d;color:#86efac}
+    .status-error{background:#450a0a;border:1px solid #7f1d1d;color:#fca5a5}
+    .status-warning{background:#422006;border:1px solid #92400e;color:#fcd34d}
+    .progress-bar{height:6px;background:#1e1b4b;border-radius:3px;margin-top:12px;overflow:hidden}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:3px;transition:width .5s;width:0%}
+    .log{background:#0a0a14;border:1px solid #1e1b4b;border-radius:8px;padding:12px;font-family:monospace;font-size:.8rem;color:#a78bfa;max-height:200px;overflow-y:auto;margin-top:12px;display:none}
+    .log.show{display:block}
+    .log-line{margin-bottom:3px}
+    .log-line.ok{color:#86efac}
+    .log-line.err{color:#fca5a5}
+    .log-line.info{color:#93c5fd}
+    .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:600}
+    .badge-f{background:#4a1d4a;color:#e879f9}
+    .badge-m{background:#1e3a5f;color:#60a5fa}
+    .grid-avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;max-height:280px;overflow-y:auto;margin-top:8px}
+    .avatar-card{background:#0f0f1a;border:2px solid #2d2d4e;border-radius:8px;padding:10px;cursor:pointer;transition:all .2s}
+    .avatar-card:hover{border-color:#7c3aed}
+    .avatar-card.selected{border-color:#7c3aed;background:#1e1b4b}
+    .avatar-name{font-size:.85rem;font-weight:600;color:#e0e0ff}
+    .voice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-height:220px;overflow-y:auto;margin-top:8px}
+    .voice-card{background:#0f0f1a;border:2px solid #2d2d4e;border-radius:8px;padding:8px 10px;cursor:pointer;transition:all .2s}
+    .voice-card:hover{border-color:#06b6d4}
+    .voice-card.selected{border-color:#06b6d4;background:#0e2a33}
+    .voice-name{font-size:.82rem;color:#e0e0ff}
+    .schedule-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    .filter-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+    .filter-btn{padding:5px 14px;border-radius:6px;border:1px solid #2d2d4e;background:#0f0f1a;color:#9ca3af;cursor:pointer;font-size:.8rem;transition:all .2s}
+    .filter-btn.active{background:#1e1b4b;border-color:#7c3aed;color:#c4b5fd}
+    .result-video{width:100%;max-width:280px;border-radius:10px;border:2px solid #7c3aed;display:block;margin:12px auto 0}
+    .topic-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .topic-chip{padding:4px 12px;border-radius:20px;background:#1e1b4b;border:1px solid #3730a3;color:#a78bfa;cursor:pointer;font-size:.78rem;transition:all .2s}
+    .topic-chip:hover{background:#3730a3;color:#fff}
+    .bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:8px}
+    .bg-card{border:3px solid #2d2d4e;border-radius:8px;cursor:pointer;overflow:hidden;transition:all .2s;position:relative;aspect-ratio:9/16;background:#0f0f1a}
+    .bg-card:hover{border-color:#7c3aed}
+    .bg-card.selected{border-color:#a78bfa;box-shadow:0 0 12px #7c3aed88}
+    .bg-card img{width:100%;height:100%;object-fit:cover;display:block}
+    .bg-card .bg-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.7rem;padding:6px 5px 4px;text-align:center}
+    .bg-card.selected .bg-label{color:#c4b5fd}
+    </style>
   </head>
   <body>
-  <div class="panel">
-    <div>
-      <h1>SCM Video Panel</h1>
-      <p class="subtitle">Social Click Media &mdash; Genera, crea y programa videos con IA</p>
-  </div>
-  <div class="card">
+    <div class="panel">
+      <div>
+        <h1>SCM Video Panel</h1>
+      <p class="subtitle">Social Click Media &mdash; Genera, crea y programa videos con IA</p>p>
+      </div>
+    <div class="card">
     <h2>Paso 1 &mdash; Tema y Script</h2>
     <label>Tema del video</label>
     <input id="topic" type="text" placeholder="Ej: reputacion online, mensajeria, pagos..." />
-      <div class="topic-suggestions" id="topicSuggestions"></div>
-      <div style="display:flex;gap:10px;margin-top:12px">
-        <div style="flex:1">
-          <label>Duracion</label>
-          <select id="duration">
-            <option value="30">30 segundos</option>
-            <option value="45" selected>45 segundos</option>
-            <option value="60">60 segundos</option>
-          </select>
-        </div>
-        <div style="flex:1">
-          <label>Tono</label>
-          <select id="tone">
-            <option value="profesional">Profesional</option>
-            <option value="energico">Energico</option>
-            <option value="educativo">Educativo</option>
-            <option value="urgente">Urgente</option>
-          </select>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn btn-primary" onclick="generateScript()">Generar Script con IA</button>
+    <div class="topic-suggestions" id="topicSuggestions"></div>
+    <div style="display:flex;gap:10px;margin-top:12px">
+    <div style="flex:1"><label>Duracion</label>
+    <select id="duration">
+    <option value="30">30 segundos</option>option>
+    <option value="45" selected>45 segundos</option>option>
+    <option value="60">60 segundos</option>option>
+    </select>select></div>
+    <div style="flex:1"><label>Tono</label>
+    <select id="tone">
+    <option value="profesional">Profesional</option>option>
+    <option value="energico">Energico</option>option>
+    <option value="educativo">Educativo</option>option>
+    <option value="urgente">Urgente</option>option>
+    </select>select></div>
+    </div>
+    <div class="actions">
+    <button class="btn btn-primary" onclick="generateScript()">Generar Script con IA</button>button>
     </div>
     <label style="margin-top:16px">Script (puedes editarlo)</label>
     <textarea id="script" placeholder="El script aparecera aqui..."></textarea>
-      <div id="scriptStatus" class="status-box"></div>
+    <div id="scriptStatus" class="status-box"></div>
     </div>
     <div class="card">
-      <h2>Paso 2 &mdash; Avatar</h2>
-      <div class="filter-row">
-        <button class="filter-btn active" onclick="filterAvatars('all',this)">Todos</button>
-        <button class="filter-btn" onclick="filterAvatars('female',this)">Mujer</button>
-        <button class="filter-btn" onclick="filterAvatars('male',this)">Hombre</button>
-      </div>
-      <div class="grid-avatars" id="avatarGrid"></div>
-      <input type="hidden" id="selectedAvatar" />
-      <input type="hidden" id="selectedAvatarGender" />
+    <h2>Paso 2 &mdash; Fondo Ambiental</h2>
+    <p style="color:#6b7280;font-size:.82rem;margin-bottom:4px">Elige el ambiente visual del video. El avatar aparece sobre este fondo.</p>p>
+    <div class="bg-grid" id="bgGrid"></div>
+    <input type="hidden" id="selectedBg" />
     </div>
     <div class="card">
-      <h2>Paso 3 &mdash; Voz</h2>
-      <div class="filter-row" id="voiceFilters">
-        <button class="filter-btn active" onclick="filterVoices('all',this)">Todas</button>
-        <button class="filter-btn" onclick="filterVoices('female',this)">Femenina</button>
-        <button class="filter-btn" onclick="filterVoices('male',this)">Masculina</button>
+    <h2>Paso 3 &mdash; Avatar</h2>
+    <div class="filter-row">
+    <button class="filter-btn active" onclick="filterAvatars('all',this)">Todos</button>button>
+    <button class="filter-btn" onclick="filterAvatars('female',this)">Mujer</button>button>
+    <button class="filter-btn" onclick="filterAvatars('male',this)">Hombre</button>button>
     </div>
-      <div class="voice-grid" id="voiceGrid"></div>
+    <div class="grid-avatars" id="avatarGrid"></div>
+    <input type="hidden" id="selectedAvatar" />
+    <input type="hidden" id="selectedAvatarGender" />
+    </div>
+    <div class="card">
+    <h2>Paso 4 &mdash; Voz</h2>
+    <div class="filter-row" id="voiceFilters">
+    <button class="filter-btn active" onclick="filterVoices('all',this)">Todas</button>button>
+    <button class="filter-btn" onclick="filterVoices('female',this)">Femenina</button>button>
+    <button class="filter-btn" onclick="filterVoices('male',this)">Masculina</button>button>
+    </div>
+    <div class="voice-grid" id="voiceGrid"></div>
     <input type="hidden" id="selectedVoice" />
     </div>
-  <div class="card">
-      <h2>Paso 4 &mdash; Programacion GHL</h2>
-      <div class="schedule-row">
-        <div>
-        <label>Fecha</label>
-        <input type="date" id="publishDate" />
-      </div>
-      <div>
-        <label>Hora</label>
-        <input type="time" id="publishTime" value="09:00" />
-        </div>
-        <div>
-          <label>Caption</label>
-        <input id="caption" type="text" placeholder="Auto-generado..." />
-      </div>
+    <div class="card">
+    <h2>Paso 5 &mdash; Programacion GHL</h2>
+    <div class="schedule-row">
+    <div><label>Fecha</label><input type="date" id="publishDate" /></div>
+    <div><label>Hora</label><input type="time" id="publishTime" value="09:00" /></div>
+    <div><label>Caption</label><input id="caption" type="text" placeholder="Auto-generado..." /></div>
     </div>
     <label>Hashtags</label>
     <input id="hashtags" type="text" placeholder="#SocialClickMedia ..." />
-      </div>
     </div>
     <div class="card">
-      <h2>Paso 5 &mdash; Crear y Programar</h2>
-      <div class="actions">
-        <button class="btn btn-primary" id="btnGenerate" onclick="startPipeline()">Crear Video y Programar en GHL</button>
-      <button class="btn btn-secondary" onclick="resetPanel()">Limpiar</button>
+    <h2>Paso 6 &mdash; Crear y Programar</h2>
+    <div class="actions">
+    <button class="btn btn-primary" id="btnGenerate" onclick="startPipeline()">Crear Video y Programar en GHL</button>button>
+    <button class="btn btn-secondary" onclick="resetPanel()">Limpiar</button>button>
     </div>
     <div id="pipelineStatus" class="status-box"></div>
-      <div class="progress-bar" id="progressBar" style="display:none">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <div class="log" id="logBox"></div>
-      <video id="resultVideo" class="result-video" controls style="display:none"></video>
+    <div class="progress-bar" id="progressBar" style="display:none"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="log" id="logBox"></div>
+    <video id="resultVideo" class="result-video" controls style="display:none"></video>video>
     </div>
-  </div>
-  <script>
-  const HEYGEN_KEY='sk_V2_hgu_kLKtS0u7jY8_dU69WcSCidFGiWgfRoDZiw3wTLA1rgKH';
-const GHL_PIT='pit-48cfa4a3-b4cb-4903-9756-80ed7f17643a';
-const GHL_LOC='XnFxxE58HAysdxSLDmVD';
-const AVATARS=[
-{id:'Abigail_expressive_2024112501',name:'Abigail Expresiva',gender:'female'},
-{id:'Abigail_standing_office_front',name:'Abigail Oficina',gender:'female'},
-{id:'Adriana_BizTalk_Front_public',name:'Adriana BizTalk',gender:'female'},
-{id:'Adriana_Business_Front_public',name:'Adriana Business',gender:'female'},
-{id:'Adriana_Business_Front_2_public',name:'Adriana Business 2',gender:'female'},
-{id:'Anna_public_3_20240108',name:'Anna Profesional',gender:'female'},
-{id:'Aditya_public_1',name:'Aditya Blue Blazer',gender:'male'},
-{id:'Aditya_public_4',name:'Aditya Brown Blazer',gender:'male'},
-{id:'Adrian_public_2_20240312',name:'Adrian Blue Suit',gender:'male'},
-{id:'Adrian_public_3_20240312',name:'Adrian Blue Shirt',gender:'male'},
-{id:'Daniel_public_pro1_20230213',name:'Daniel Profesional',gender:'male'},
-{id:'Tyler_public_pro1_20230615',name:'Tyler Profesional',gender:'male'},
-];
-const VOICES=[
-{id:'6ce26db0cb6f4e7881b85452619f7f19',name:'Camila Vega',gender:'female'},
-{id:'689f48196a9a43c4bbbb67c14fdbb4c6',name:'Sara Martin',gender:'female'},
-{id:'7042665eceec4300afd14e4f3ecf9157',name:'Lively Laura',gender:'female'},
-{id:'7bf3a42a7a3847a586017bcbab105734',name:'Poised Pilar',gender:'female'},
-{id:'c593e249943b4c8d8e6d4cadcc04e000',name:'Daniela',gender:'female'},
-{id:'1edf8ae6571d46c8b7e719eaa91f93c6',name:'Mellow Maria',gender:'female'},
-{id:'707365599f8545d5b6ce7a32a20e9c93',name:'Antonio',gender:'male'},
-{id:'72cbcf091d9d48998ce10d7b5c2d569e',name:'Curious Diego',gender:'male'},
-{id:'742eb247d8eb4f1898f4c7d0776707be',name:'Enrique M. Nieto',gender:'male'},
-{id:'747e5085c2ed4546bd79934c440d8854',name:'Diego Hernandez',gender:'male'},
-{id:'af3e81a1a36d4234ba7eddaf1f191bc5',name:'Carlos Lopez',gender:'male'},
-{id:'b02e8659016f4dbb8a92004cdf50ad04',name:'Miguel Torres',gender:'male'},
-];
-const TOPICS=['Reputacion online y resenas de Google','Mensajeria unificada para negocios','Webchat para capturar clientes','Pagos por texto para cobrar rapido','Seguimiento automatico de clientes','Por que necesitas resenas de 5 estrellas','Automatizacion de marketing local','Plan Essentials vs Professional','Como conseguir mas resenas en 30 dias','Centralizar comunicacion en una sola app'];
-const SCRIPTS={
-profesional:'El 93 por ciento de los consumidores lee resenas online antes de tomar una decision de compra. Tu reputacion digital determina si los clientes te eligen a ti o a tu competencia. Social Click Media automatiza el proceso de obtener resenas de 5 estrellas de tus clientes satisfechos. Sin esfuerzo manual, sin complicaciones. Cada resena positiva sube tu posicion en Google y atrae mas clientes. Empieza hoy en sclickmedia.com',
-energico:'Tu negocio necesita resenas y las necesita ahora. El 93 por ciento de clientes las lee antes de comprar. Con Social Click Media consigues resenas de 5 estrellas de forma automatica. Mas resenas, mas clientes, mas ventas. Visita sclickmedia.com hoy mismo.',
-educativo:'Las resenas online son el nuevo boca a boca digital. Cuando alguien busca tu negocio en Google, lo primero que ve son las resenas. Social Click Media automatiza las solicitudes de resena para que crezcas sin esfuerzo. Aprende mas en sclickmedia.com',
-urgente:'Cada dia sin resenas es un dia perdiendo clientes. No esperes mas. Social Click Media automatiza tu reputacion online hoy mismo. Entra en sclickmedia.com y empieza esta semana.',
-};
-let avatarFilter='all',voiceFilter='all';
-function init(){
-const d=new Date();d.setDate(d.getDate()+1);
-document.getElementById('publishDate').value=d.toISOString().split('T')[0];
-const chips=document.getElementById('topicSuggestions');
-TOPICS.forEach(t=>{const c=document.createElement('span');c.className='topic-chip';c.textContent=t;c.onclick=()=>{document.getElementById('topic').value=t;};chips.appendChild(c);});
-renderAvatars();renderVoices();
-}
-function renderAvatars(){
-const g=document.getElementById('avatarGrid');g.innerHTML='';
-AVATARS.filter(a=>avatarFilter==='all'||a.gender===avatarFilter).forEach(av=>{
-const c=document.createElement('div');c.className='avatar-card';c.id='av_'+av.id;
-c.innerHTML='<div class="avatar-name">'+av.name+'</div><div style="margin-top:4px"><span class="badge badge-'+av.gender[0]+'">'+(av.gender==='female'?'Mujer':'Hombre')+'</span></div>';
-c.onclick=()=>selectAvatar(av);g.appendChild(c);});
-const sel=document.getElementById('selectedAvatar').value;
-if(sel){const e=document.getElementById('av_'+sel);if(e)e.classList.add('selected');}
-}
-function filterAvatars(f,btn){avatarFilter=f;document.querySelectorAll('.grid-avatars').forEach(()=>{});document.querySelectorAll('[onclick^="filterAvatars"]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAvatars();}
-function selectAvatar(av){
-document.querySelectorAll('.avatar-card').forEach(c=>c.classList.remove('selected'));
-const e=document.getElementById('av_'+av.id);if(e)e.classList.add('selected');
-document.getElementById('selectedAvatar').value=av.id;
-document.getElementById('selectedAvatarGender').value=av.gender;
-const vfBtn=document.querySelector('#voiceFilters .filter-btn[onclick*="'+av.gender+'"]');
-if(vfBtn)filterVoices(av.gender,vfBtn);
-}
-function renderVoices(){
-const g=document.getElementById('voiceGrid');g.innerHTML='';
-VOICES.filter(v=>voiceFilter==='all'||v.gender===voiceFilter).forEach(v=>{
-const c=document.createElement('div');c.className='voice-card';c.id='vc_'+v.id;
-c.innerHTML='<span class="voice-name">'+v.name+'<br><span class="badge badge-'+v.gender[0]+'">'+(v.gender==='female'?'F':'M')+'</span></span>';
-c.onclick=()=>selectVoice(v.id,c);g.appendChild(c);});
-const sel=document.getElementById('selectedVoice').value;
-if(sel){const e=document.getElementById('vc_'+sel);if(e)e.classList.add('selected');}
-}
-function filterVoices(f,btn){voiceFilter=f;document.querySelectorAll('#voiceFilters .filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderVoices();}
-function selectVoice(id,card){document.querySelectorAll('.voice-card').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');document.getElementById('selectedVoice').value=id;}
-function generateScript(){
-const topic=document.getElementById('topic').value.trim();
-const tone=document.getElementById('tone').value;
-if(!topic){showStatus('scriptStatus','warning','Escribe o selecciona un tema primero.');return;}
-let script=SCRIPTS[tone]||SCRIPTS.profesional;
-document.getElementById('script').value=script;
-document.getElementById('caption').value=topic.charAt(0).toUpperCase()+topic.slice(1)+'. Descubre como Social Click Media puede transformar tu negocio. Enlace en bio.';
-document.getElementById('hashtags').value='#SocialClickMedia #MarketingDigital #NegociosLocales #ReputacionOnline #Automatizacion';
-showStatus('scriptStatus','info','Script generado. Puedes editarlo antes de crear el video.');
-}
-async function startPipeline(){
-const script=document.getElementById('script').value.trim();
-const avatarId=document.getElementById('selectedAvatar').value;
-const voiceId=document.getElementById('selectedVoice').value;
-const date=document.getElementById('publishDate').value;
-const time=document.getElementById('publishTime').value;
-const caption=document.getElementById('caption').value.trim();
-const hashtags=document.getElementById('hashtags').value.trim();
-if(!script){showStatus('pipelineStatus','error','Genera o escribe un script primero.');return;}
-if(!avatarId){showStatus('pipelineStatus','error','Selecciona un avatar.');return;}
-if(!voiceId){showStatus('pipelineStatus','error','Selecciona una voz.');return;}
-if(!date){showStatus('pipelineStatus','error','Selecciona una fecha.');return;}
-const btn=document.getElementById('btnGenerate');
-btn.disabled=true;showProgress(true);clearLog();
-document.getElementById('resultVideo').style.display='none';
-try{
-log('Enviando a HeyGen...','info');setProgress(10);
-const videoId=await createHeygenVideo(script,avatarId,voiceId);
-log('Video en cola: '+videoId,'ok');setProgress(20);
-log('Esperando procesamiento de HeyGen (puede tardar varios minutos)...','info');
-const videoUrl=await pollHeygenVideo(videoId);
-log('Video listo','ok');setProgress(80);
-const vid=document.getElementById('resultVideo');vid.src=videoUrl;vid.style.display='block';
-log('Programando en GHL Social Planner...','info');
-const publishAt=new Date(date+'T'+time+':00').toISOString();
-const fullCaption=caption+(hashtags?'\n\n'+hashtags:'');
-await scheduleGhl(videoUrl,fullCaption,publishAt);
-log('Programado en GHL para: '+publishAt,'ok');setProgress(100);
-showStatus('pipelineStatus','success','Video creado y programado exitosamente en GHL Social Planner.');
-}catch(err){
-log('ERROR: '+err.message,'err');
-showStatus('pipelineStatus','error','Error: '+err.message);
-}finally{btn.disabled=false;}
-}
-async function createHeygenVideo(script,avatarId,voiceId){
-const payload={test:false,caption:false,dimension:{width:1080,height:1920},video_inputs:[{character:{type:'avatar',avatar_id:avatarId,avatar_style:'normal'},voice:{type:'text',input_text:script,voice_id:voiceId,speed:1.0},background:{type:'color',value:'#1a1a2e'}}]};
-const res=await fetch('https://api.heygen.com/v2/video/generate',{method:'POST',headers:{'X-Api-Key':HEYGEN_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)});
-const data=await res.json();
-if(!data?.data?.video_id)throw new Error('HeyGen error: '+JSON.stringify(data));
-return data.data.video_id;
-}
-async function pollHeygenVideo(videoId){
-for(let i=1;i<=90;i++){
-await sleep(10000);
-const res=await fetch('https://api.heygen.com/v1/video_status.get?video_id='+videoId,{headers:{'X-Api-Key':HEYGEN_KEY}});
-const data=await res.json();
-const status=data?.data?.status;const url=data?.data?.video_url;
-log('Intento '+i+'/90 | Estado: '+status,'info');
-setProgress(20+Math.min(55,i*0.7));
-if(status==='completed'&&url)return url;
-if(status==='failed')throw new Error('HeyGen fallo al procesar el video');
-}
-throw new Error('Timeout: HeyGen tardo mas de 15 minutos');
-}
-async function scheduleGhl(videoUrl,caption,publishAt){
-const payload={locationId:GHL_LOC,type:'post',status:'scheduled',caption:caption,media:[{url:videoUrl,type:'video'}],publishedAt:publishAt};
-const res=await fetch('https://services.leadconnectorhq.com/social-media-posting/posts',{method:'POST',headers:{'Authorization':'Bearer '+GHL_PIT,'Version':'2021-07-28','Content-Type':'application/json'},body:JSON.stringify(payload)});
-const data=await res.json();
-if(res.status>=400)throw new Error('GHL error '+res.status+': '+JSON.stringify(data));
-return data;
-}
-function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
-function showStatus(id,type,msg){const b=document.getElementById(id);b.className='status-box show status-'+(type==='info'?'info':type==='success'?'success':type==='warning'?'warning':'error');b.textContent=msg;}
-function showProgress(show){document.getElementById('progressBar').style.display=show?'block':'none';document.getElementById('logBox').className=show?'log show':'log';}
-function setProgress(p){document.getElementById('progressFill').style.width=p+'%';}
-function log(msg,type){const b=document.getElementById('logBox');const l=document.createElement('div');l.className='log-line '+(type||'');l.textContent='['+new Date().toLocaleTimeString()+'] '+msg;b.appendChild(l);b.scrollTop=b.scrollHeight;}
-function clearLog(){document.getElementById('logBox').innerHTML='';setProgress(0);}
-function resetPanel(){['script','topic','caption','hashtags'].forEach(id=>document.getElementById(id).value='');document.querySelectorAll('.avatar-card,.voice-card').forEach(c=>c.classList.remove('selected'));['selectedAvatar','selectedVoice','selectedAvatarGender'].forEach(id=>document.getElementById(id).value='');document.getElementById('resultVideo').style.display='none';['scriptStatus','pipelineStatus'].forEach(id=>{const b=document.getElementById(id);b.className='status-box';b.textContent='';});showProgress(false);clearLog();}
-init();
-</script>
-</body>
-</html>
+    </div></label></label></h2></h1>
+    <script>
+      const HEYGEN_KEY='sk_V2_hgu_kLKtS0u7jY8_dU69WcSCidFGiWgfRoDZiw3wTLA1rgKH';
+      const GHL_PIT='pit-48cfa4a3-b4cb-4903-9756-80ed7f17643a';
+      const GHL_LOC='XnFxxE58HAysdxSLDmVD';
+      const BACKGROUNDS=[
+        {id:'bg1',label:'Oficina Moderna',url:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1080&h=1920&fit=crop&crop=center'},
+        {id:'bg2',label:'Escritorio Tech',url:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1080&h=1920&fit=crop&crop=center'},
+        {id:'bg3',label:'Ciudad Nocturna',url:'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1080&h=1920&fit=crop&crop=center'},
+        {id:'bg4',label:'Sala Conferencias',url:'https://images.unsplash.com/photo-1431540015161-0bf868a2d407?w=1080&h=1920&fit=crop&crop=center'},
+        {id:'bg5',label:'Coworking Moderno',url:'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1080&h=1920&fit=crop&crop=center'},
+        {id:'bg6',label:'Lobby Corporativo',url:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1080&h=1920&fit=crop&crop=center'},
+        {id:'bg7',label:'Estudio Digital',url:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1080&h=1920&fit=crop&crop=center'},
+        {id:'bg8',label:'Oficina Luminosa',url:'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1080&h=1920&fit=crop&crop=center'},
+        {id:'bg9',label:'Negocios Ciudad',url:'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1080&h=1920&fit=crop&crop=center'},
+        {id:'bg10',label:'Tech Minimalista',url:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1080&h=1920&fit=crop&crop=center'},
+        ];
+      const AVATARS=[
+        {id:'Abigail_expressive_2024112501',name:'Abigail Expresiva',gender:'female'},
+        {id:'Abigail_standing_office_front',name:'Abigail Oficina',gender:'female'},
+        {id:'Adriana_BizTalk_Front_public',name:'Adriana BizTalk',gender:'female'},
+        {id:'Adriana_Business_Front_public',name:'Adriana Business',gender:'female'},
+        {id:'Adriana_Business_Front_2_public',name:'Adriana Business 2',gender:'female'},
+        {id:'Anna_public_3_20240108',name:'Anna Profesional',gender:'female'},
+        {id:'Aditya_public_1',name:'Aditya Blue Blazer',gender:'male'},
+        {id:'Aditya_public_4',name:'Aditya Brown Blazer',gender:'male'},
+        {id:'Adrian_public_2_20240312',name:'Adrian Blue Suit',gender:'male'},
+        {id:'Adrian_public_3_20240312',name:'Adrian Blue Shirt',gender:'male'},
+        {id:'Daniel_public_pro1_20230213',name:'Daniel Profesional',gender:'male'},
+        {id:'Tyler_public_pro1_20230615',name:'Tyler Profesional',gender:'male'},
+        ];
+      const VOICES=[
+        {id:'6ce26db0cb6f4e7881b85452619f7f19',name:'Camila Vega',gender:'female'},
+        {id:'689f48196a9a43c4bbbb67c14fdbb4c6',name:'Sara Martin',gender:'female'},
+        {id:'7042665eceec4300afd14e4f3ecf9157',name:'Lively Laura',gender:'female'},
+        {id:'7bf3a42a7a3847a586017bcbab105734',name:'Poised Pilar',gender:'female'},
+        {id:'c593e249943b4c8d8e6d4cadcc04e000',name:'Daniela',gender:'female'},
+        {id:'1edf8ae6571d46c8b7e719eaa91f93c6',name:'Mellow Maria',gender:'female'},
+        {id:'707365599f8545d5b6ce7a32a20e9c93',name:'Antonio',gender:'male'},
+        {id:'72cbcf091d9d48998ce10d7b5c2d569e',name:'Curious Diego',gender:'male'},
+        {id:'742eb247d8eb4f1898f4c7d0776707be',name:'Enrique M. Nieto',gender:'male'},
+        {id:'747e5085c2ed4546bd79934c440d8854',name:'Diego Hernandez',gender:'male'},
+        {id:'af3e81a1a36d4234ba7eddaf1f191bc5',name:'Carlos Lopez',gender:'male'},
+        {id:'b02e8659016f4dbb8a92004cdf50ad04',name:'Miguel Torres',gender:'male'},
+        ];
+      const TOPICS=['Reputacion online y resenas de Google','Mensajeria unificada para negocios','Webchat para capturar clientes','Pagos por texto para cobrar rapido','Seguimiento automatico de clientes','Por que necesitas resenas de 5 estrellas','Automatizacion de marketing local','Plan Essentials vs Professional','Como conseguir mas resenas en 30 dias','Centralizar comunicacion en una sola app'];
+      const SCRIPTS={
+        profesional:'El 93 por ciento de los consumidores lee resenas online antes de tomar una decision de compra. Tu reputacion digital determina si los clientes te eligen a ti o a tu competencia. Social Click Media automatiza el proceso de obtener resenas de 5 estrellas de tus clientes satisfechos. Sin esfuerzo manual, sin complicaciones. Cada resena positiva sube tu posicion en Google y atrae mas clientes. Empieza hoy en sclickmedia.com',
+        energico:'Tu negocio necesita resenas y las necesita ahora. El 93 por ciento de clientes las lee antes de comprar. Con Social Click Media consigues resenas de 5 estrellas de forma automatica. Mas resenas, mas clientes, mas ventas. Visita sclickmedia.com hoy mismo.',
+        educativo:'Las resenas online son el nuevo boca a boca digital. Cuando alguien busca tu negocio en Google, lo primero que ve son las resenas. Social Click Media automatiza las solicitudes de resena para que crezcas sin esfuerzo. Aprende mas en sclickmedia.com',
+        urgente:'Cada dia sin resenas es un dia perdiendo clientes. No esperes mas. Social Click Media automatiza tu reputacion online hoy mismo. Entra en sclickmedia.com y empieza esta semana.',
+      };
+      let avatarFilter='all',voiceFilter='all';
+      function init(){
+        const d=new Date();d.setDate(d.getDate()+1);
+        document.getElementById('publishDate').value=d.toISOString().split('T')[0];
+        const chips=document.getElementById('topicSuggestions');
+        TOPICS.forEach(t=>{const c=document.createElement('span');c.className='topic-chip';c.textContent=t;c.onclick=()=>{document.getElementById('topic').value=t;};chips.appendChild(c);});
+        renderBackgrounds();renderAvatars();renderVoices();
+      }
+      function renderBackgrounds(){
+        const g=document.getElementById('bgGrid');g.innerHTML='';
+        BACKGROUNDS.forEach(bg=>{
+          const c=document.createElement('div');c.className='bg-card';c.id='bg_'+bg.id;
+          c.innerHTML='<img src="'+bg.url+'" loading="lazy" alt="'+bg.label+'" /><div class="bg-label">'+bg.label+'</div>';
+          c.onclick=()=>selectBg(bg);g.appendChild(c);
+        });
+      }
+      function selectBg(bg){
+        document.querySelectorAll('.bg-card').forEach(c=>c.classList.remove('selected'));
+        const e=document.getElementById('bg_'+bg.id);if(e)e.classList.add('selected');
+        document.getElementById('selectedBg').value=bg.url;
+      }
+      function renderAvatars(){
+        const g=document.getElementById('avatarGrid');g.innerHTML='';
+        AVATARS.filter(a=>avatarFilter==='all'||a.gender===avatarFilter).forEach(av=>{
+          const c=document.createElement('div');c.className='avatar-card';c.id='av_'+av.id;
+          c.innerHTML='<div class="avatar-name">'+av.name+'</div><div style="margin-top:4px"><span class="badge badge-'+av.gender[0]+'">'+(av.gender==='female'?'Mujer':'Hombre')+'</span></div>';
+          c.onclick=()=>selectAvatar(av);g.appendChild(c);});
+        const sel=document.getElementById('selectedAvatar').value;
+        if(sel){const e=document.getElementById('av_'+sel);if(e)e.classList.add('selected');}
+      }
+      function filterAvatars(f,btn){avatarFilter=f;document.querySelectorAll('[onclick^="filterAvatars"]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAvatars();}
+      function selectAvatar(av){
+        document.querySelectorAll('.avatar-card').forEach(c=>c.classList.remove('selected'));
+        const e=document.getElementById('av_'+av.id);if(e)e.classList.add('selected');
+        document.getElementById('selectedAvatar').value=av.id;
+        document.getElementById('selectedAvatarGender').value=av.gender;
+        const vfBtn=document.querySelector('#voiceFilters .filter-btn[onclick*="'+av.gender+'"]');
+        if(vfBtn)filterVoices(av.gender,vfBtn);
+      }
+      function renderVoices(){
+        const g=document.getElementById('voiceGrid');g.innerHTML='';
+        VOICES.filter(v=>voiceFilter==='all'||v.gender===voiceFilter).forEach(v=>{
+          const c=document.createElement('div');c.className='voice-card';c.id='vc_'+v.id;
+          c.innerHTML='<span class="voice-name">'+v.name+'<br><span class="badge badge-'+v.gender[0]+'">'+(v.gender==='female'?'F':'M')+'</span></span>';
+          c.onclick=()=>selectVoice(v.id,c);g.appendChild(c);});
+        const sel=document.getElementById('selectedVoice').value;
+        if(sel){const e=document.getElementById('vc_'+sel);if(e)e.classList.add('selected');}
+      }
+      function filterVoices(f,btn){voiceFilter=f;document.querySelectorAll('#voiceFilters .filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderVoices();}
+      function selectVoice(id,card){document.querySelectorAll('.voice-card').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');document.getElementById('selectedVoice').value=id;}
+      function generateScript(){
+        const topic=document.getElementById('topic').value.trim();
+        const tone=document.getElementById('tone').value;
+        if(!topic){showStatus('scriptStatus','warning','Escribe o selecciona un tema primero.');return;}
+        let script=SCRIPTS[tone]||SCRIPTS.profesional;
+        document.getElementById('script').value=script;
+        document.getElementById('caption').value=topic.charAt(0).toUpperCase()+topic.slice(1)+'. Descubre como Social Click Media puede transformar tu negocio. Enlace en bio.';
+        document.getElementById('hashtags').value='#SocialClickMedia #MarketingDigital #NegociosLocales #ReputacionOnline #Automatizacion';
+        showStatus('scriptStatus','info','Script generado. Puedes editarlo antes de crear el video.');
+      }
+      async function startPipeline(){
+        const script=document.getElementById('script').value.trim();
+        const bgUrl=document.getElementById('selectedBg').value;
+        const avatarId=document.getElementById('selectedAvatar').value;
+        const voiceId=document.getElementById('selectedVoice').value;
+        const date=document.getElementById('publishDate').value;
+        const time=document.getElementById('publishTime').value;
+        const caption=document.getElementById('caption').value.trim();
+        const hashtags=document.getElementById('hashtags').value.trim();
+        if(!script){showStatus('pipelineStatus','error','Genera o escribe un script primero.');return;}
+        if(!bgUrl){showStatus('pipelineStatus','error','Selecciona un fondo ambiental en el Paso 2.');return;}
+        if(!avatarId){showStatus('pipelineStatus','error','Selecciona un avatar.');return;}
+        if(!voiceId){showStatus('pipelineStatus','error','Selecciona una voz.');return;}
+        if(!date){showStatus('pipelineStatus','error','Selecciona una fecha.');return;}
+        const btn=document.getElementById('btnGenerate');
+        btn.disabled=true;showProgress(true);clearLog();
+        document.getElementById('resultVideo').style.display='none';
+        try{
+          log('Enviando a HeyGen...','info');setProgress(10);
+          const videoId=await createHeygenVideo(script,avatarId,voiceId,bgUrl);
+          log('Video en cola: '+videoId,'ok');setProgress(20);
+          log('Esperando procesamiento de HeyGen (puede tardar varios minutos)...','info');
+          const videoUrl=await pollHeygenVideo(videoId);
+          log('Video listo','ok');setProgress(80);
+          const vid=document.getElementById('resultVideo');vid.src=videoUrl;vid.style.display='block';
+          log('Programando en GHL Social Planner...','info');
+          const publishAt=new Date(date+'T'+time+':00').toISOString();
+          const fullCaption=caption+(hashtags?'\n\n'+hashtags:'');
+          await scheduleGhl(videoUrl,fullCaption,publishAt);
+          log('Programado en GHL para: '+publishAt,'ok');setProgress(100);
+          showStatus('pipelineStatus','success','Video creado y programado exitosamente en GHL Social Planner.');
+        }catch(err){
+          log('ERROR: '+err.message,'err');
+          showStatus('pipelineStatus','error','Error: '+err.message);
+        }finally{btn.disabled=false;}
+      }
+      async function createHeygenVideo(script,avatarId,voiceId,bgUrl){
+        const payload={
+          test:false,
+          caption:false,
+          dimension:{width:1080,height:1920},
+          video_inputs:[{
+            character:{type:'avatar',avatar_id:avatarId,avatar_style:'normal'},
+            voice:{type:'text',input_text:script,voice_id:voiceId,speed:1.0},
+            background:{type:'image',url:bgUrl}
+          }]
+        };
+        const res=await fetch('https://api.heygen.com/v2/video/generate',{method:'POST',headers:{'X-Api-Key':HEYGEN_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const data=await res.json();
+        if(!data?.data?.video_id)throw new Error('HeyGen error: '+JSON.stringify(data));
+        return data.data.video_id;
+      }
+      async function pollHeygenVideo(videoId){
+        for(let i=1;i<=90;i++){
+          await sleep(10000);
+          const res=await fetch('https://api.heygen.com/v1/video_status.get?video_id='+videoId,{headers:{'X-Api-Key':HEYGEN_KEY}});
+          const data=await res.json();
+          const status=data?.data?.status;const url=data?.data?.video_url;
+          log('Intento '+i+'/90 | Estado: '+status,'info');
+          setProgress(20+Math.min(55,i*0.7));
+          if(status==='completed'&&url)return url;
+          if(status==='failed')throw new Error('HeyGen fallo al procesar el video');
+        }
+        throw new Error('Timeout: HeyGen tardo mas de 15 minutos');
+      }
+      async function scheduleGhl(videoUrl,caption,publishAt){
+        const payload={locationId:GHL_LOC,type:'post',status:'scheduled',caption:caption,media:[{url:videoUrl,type:'video'}],publishedAt:publishAt};
+        const res=await fetch('https://services.leadconnectorhq.com/social-media-posting/posts',{method:'POST',headers:{'Authorization':'Bearer '+GHL_PIT,'Version':'2021-07-28','Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const data=await res.json();
+        if(res.status>=400)throw new Error('GHL error '+res.status+': '+JSON.stringify(data));
+        return data;
+      }
+      function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+      function showStatus(id,type,msg){const b=document.getElementById(id);b.className='status-box show status-'+(type==='info'?'info':type==='success'?'success':type==='warning'?'warning':'error');b.textContent=msg;}
+      function showProgress(show){document.getElementById('progressBar').style.display=show?'block':'none';document.getElementById('logBox').className=show?'log show':'log';}
+      function setProgress(p){document.getElementById('progressFill').style.width=p+'%';}
+      function log(msg,type){const b=document.getElementById('logBox');const l=document.createElement('div');l.className='log-line '+(type||'');l.textContent='['+new Date().toLocaleTimeString()+'] '+msg;b.appendChild(l);b.scrollTop=b.scrollHeight;}
+      function clearLog(){document.getElementById('logBox').innerHTML='';setProgress(0);}
+      function resetPanel(){
+        ['script','topic','caption','hashtags'].forEach(id=>document.getElementById(id).value='');
+        document.querySelectorAll('.avatar-card,.voice-card,.bg-card').forEach(c=>c.classList.remove('selected'));
+        ['selectedAvatar','selectedVoice','selectedAvatarGender','selectedBg'].forEach(id=>document.getElementById(id).value='');
+        document.getElementById('resultVideo').style.display='none';
+        ['scriptStatus','pipelineStatus'].forEach(id=>{const b=document.getElementById(id);b.className='status-box';b.textContent='';});
+        showProgress(false);clearLog();
+      }
+      init();
+    </script>
+  </body>
+</html>html>
+    </script>
+      </div>
+  </body>
+  </style></title>
+  </head>
